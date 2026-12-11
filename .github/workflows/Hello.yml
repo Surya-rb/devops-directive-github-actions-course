@@ -6,7 +6,7 @@ jobs:
    runs-on: ubuntu-24.04
    steps:
      - name: First Message
-       run: echo "Hello Worlds"
+       run: echo "Hello World"
 
      - name: Second Message
        run: echo "This is My First YML File"
