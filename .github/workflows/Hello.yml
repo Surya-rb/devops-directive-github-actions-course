@@ -10,4 +10,9 @@ jobs:
 
      - name: Second Message
        run: echo "This is My First YML File"
-     
+  say-hello-in-python:
+   runs-on: ubuntu-24.04
+   steps:
+     - name: Python Message
+       run: print"Hello This is Python psssssssssssss"
+  
