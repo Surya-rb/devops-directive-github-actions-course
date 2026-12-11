@@ -1,0 +1,13 @@
+name: my first workflow
+on: push
+
+jobs:
+  say-hello:
+   runs-on: ubuntu-24.04
+   steps:
+     - name: First Message
+       run: echo "Hello Worlds"
+
+     - name: Second Message
+       run: echo "This is My First YML File"
+     
