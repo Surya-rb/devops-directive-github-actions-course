@@ -10,11 +10,11 @@ jobs:
    steps:
      - name: Set Application Name
        id: set-name
-       run: echo "app_name = MYAPP" >> GITHUB_OUTPUT
+       run: echo "app_name = MYAPP" >> $GITHUB_OUTPUT
 
   deploy:
    runs-on: ubuntu-latest
    needs: build
    steps:
      - name: Display Application Name
-       run: echo "Deploying $${{needs.build.outputs.app_name}}"
+       run: echo "Deploying ${{needs.build.outputs.app_name}}"
