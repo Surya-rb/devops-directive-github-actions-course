@@ -6,7 +6,7 @@ jobs:
    runs-on: ubuntu-latest
    steps:
      - name: Create Variable
-       run: echo"USERNAME=Surya" >> $GITHUB_ENV
+       run: echo "USERNAME=Surya" >> $GITHUB_ENV
 
      - name: Use Variable
-       run: echo"Hello $USERNAME"
+       run: echo "Hello $USERNAME"
