@@ -1,12 +1,20 @@
-name: Variable Passing
+name: Variable Passing Between Jobs
 on: push
 
 jobs:
-  demo:
+  build:
    runs-on: ubuntu-latest
-   steps:
-     - name: Create Variable
-       run: echo "USERNAME=Surya" >> $GITHUB_ENV
+   outputs:
+     app_name: ${{steps.set-name.outputs.app_name}}
 
-     - name: Use Variable
-       run: echo "Hello $USERNAME"
+   steps:
+     - name: Set Application Name
+       id: set-name
+       run: echo "app_name = MYAPP" >> GITHUB_OUTPUT
+
+  deploy:
+   runs-on: ubuntu-latest
+   needs: build
+   steps:
+     - name: Display Application Name
+       run: echo "Deploying $${{needs.build.outputs.app_name}}"
