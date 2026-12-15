@@ -1,0 +1,21 @@
+name: Passing Variables
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      app-name: ${{steps.set-name.outputs.app_name}}
+      version: ${{steps.set-name.outputs.version_val}}
+    steps:
+      - name: Set Application Name
+        id: set-name
+        run: |
+             echo "app_name=FlipKart" >> $GITHUB_OUTPUT
+             echo "version_val=1.0" >> $GITHUB_OUTPUT 
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Get The Name From Previous Job
+        run: echo "Deploying ${{needs.build.outputs.app-name}}" && echo "Version ${{needs.build.outputs.version}}"
